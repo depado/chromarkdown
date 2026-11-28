@@ -5,8 +5,8 @@ import (
 	"html/template"
 	"os"
 
-	"github.com/Depado/bfchroma/v2"
-	"github.com/alecthomas/chroma/v2/formatters/html"
+	"github.com/Depado/bfchroma/v3"
+	"github.com/alecthomas/chroma/v3/formatters/html"
 	bf "github.com/russross/blackfriday/v2"
 	"github.com/sirupsen/logrus"
 	"github.com/spf13/cobra"
@@ -43,7 +43,7 @@ func render(input []byte) []byte {
 	)
 
 	// GlobalCSS component
-	if GlobCSS == "" && r.Formatter.Classes {
+	if GlobCSS == "" {
 		b := new(bytes.Buffer)
 		if err := r.Formatter.WriteCSS(b, r.Style); err != nil {
 			logrus.WithError(err).Warning("Couldn't write CSS")
